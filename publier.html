@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CampusConnect — Publier un nouvel événement (KAN-20)</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="publier.html">CampusConnect</a>
+      <nav class="site-nav">
+        <a href="search.html">Rechercher</a>
+        <a href="register.html">S'inscrire</a>
+        <a href="publier.html" class="active">Publier</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Publier un nouvel événement</h1>
+
+    <form id="formPublier" class="card" novalidate>
+      <div class="form-group">
+        <label for="titre">Titre</label>
+        <input type="text" id="titre" placeholder="Conférence Intelligence Artificielle">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="date">Date</label>
+          <input type="date" id="date">
+        </div>
+        <div class="form-group">
+          <label for="places">Nombre de places</label>
+          <input type="number" id="places" min="1" value="50">
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="lieu">Lieu</label>
+        <input type="text" id="lieu" placeholder="Amphi A">
+      </div>
+      <div class="form-group">
+        <label for="description">Description</label>
+        <textarea id="description" rows="4" placeholder="Présentez l'événement en quelques lignes"></textarea>
+      </div>
+      <button type="submit" class="btn">Publier</button>
+      <p id="message" class="message" role="status"></p>
+    </form>
+
+    <h2>Événements publiés</h2>
+    <ul id="listeEvenements" class="event-list"></ul>
+  </main>
+
+  <script src="js/publier.js"></script>
+</body>
+</html>
