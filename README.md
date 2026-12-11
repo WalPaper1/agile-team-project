@@ -10,7 +10,6 @@ Permettre aux organisateurs de publier des événements sur le campus et aux ét
 * **Hanniel** - Développeur
 * **Alp** - Développeur
 * **Sasha** - Dresseur Pokémon
-* 
 
 ## Lien du projet Jira
 * **Sprint Backlog Jira :** https://campusconnect-efrei.atlassian.net/jira/software/projects/KAN/boards/1
