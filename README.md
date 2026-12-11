@@ -7,6 +7,7 @@ Permettre aux organisateurs de publier des événements sur le campus et aux ét
 * **Ayoub Boumerdas (`WalPaper1`)** — Développeur (`KAN-18` : S'inscrire à un événement)
 * **Mathis** — Développeur (`KAN-20` : Publier un nouvel événement)
 * **Yaghuin** — Développeur (`KAN-17` : Rechercher un événement par mot-clé)
+* **Hanniel** - Développeur
 
 ## Lien du projet Jira
 * **Sprint Backlog Jira :** https://campusconnect-efrei.atlassian.net/jira/software/projects/KAN/boards/1
