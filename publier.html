@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>CampusConnect — Publier un nouvel événement (KAN-20)</title>
+</head>
+<body>
+  <h1>Publier un nouvel événement</h1>
+
+  <form id="formPublier" novalidate>
+    <p>
+      <label for="titre">Titre :</label>
+      <input type="text" id="titre" placeholder="Conférence Intelligence Artificielle">
+    </p>
+    <p>
+      <label for="date">Date :</label>
+      <input type="date" id="date">
+    </p>
+    <p>
+      <label for="lieu">Lieu :</label>
+      <input type="text" id="lieu" placeholder="Amphi A">
+    </p>
+    <p>
+      <label for="places">Nombre de places :</label>
+      <input type="number" id="places" min="1" value="50">
+    </p>
+    <p>
+      <label for="description">Description :</label><br>
+      <textarea id="description" rows="4" cols="50"></textarea>
+    </p>
+    <button type="submit">Publier</button>
+  </form>
+
+  <p id="message"></p>
+
+  <h2>Événements publiés</h2>
+  <ul id="listeEvenements"></ul>
+
+  <script>
+    // Les événements sont partagés entre les pages via le localStorage (clé "events").
+    // Format : { titre, date, lieu, places, description }
+    function getEvents() {
+      return JSON.parse(localStorage.getItem('events') || '[]');
+    }
+
+    function saveEvents(events) {
+      localStorage.setItem('events', JSON.stringify(events));
+    }
+
+    function afficherEvenements() {
+      const liste = document.getElementById('listeEvenements');
+      liste.innerHTML = '';
+      const events = getEvents().sort((a, b) => a.date.localeCompare(b.date));
+      if (events.length === 0) {
+        liste.innerHTML = '<li>Aucun événement publié pour le moment.</li>';
+        return;
+      }
+      for (const ev of events) {
+        const li = document.createElement('li');
+        li.textContent = `${ev.date} — ${ev.titre} (${ev.lieu}) — ${ev.places} places`;
+        liste.appendChild(li);
+      }
+    }
+
+    document.getElementById('formPublier').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const message = document.getElementById('message');
+      const ev = {
+        titre: document.getElementById('titre').value.trim(),
+        date: document.getElementById('date').value,
+        lieu: document.getElementById('lieu').value.trim(),
+        places: parseInt(document.getElementById('places').value, 10),
+        description: document.getElementById('description').value.trim()
+      };
+
+      if (!ev.titre || !ev.date || !ev.lieu || !ev.description) {
+        message.textContent = 'Veuillez remplir tous les champs.';
+        return;
+      }
+      const aujourdhui = new Date().toISOString().slice(0, 10);
+      if (ev.date < aujourdhui) {
+        message.textContent = "La date de l'événement ne peut pas être dans le passé.";
+        return;
+      }
+      if (!(ev.places > 0)) {
+        message.textContent = 'Le nombre de places doit être supérieur à 0.';
+        return;
+      }
+
+      const events = getEvents();
+      events.push(ev);
+      saveEvents(events);
+      message.textContent = `L'événement « ${ev.titre} » a été publié.`;
+      this.reset();
+      afficherEvenements();
+    });
+
+    afficherEvenements();
+  </script>
+</body>
+</html>
