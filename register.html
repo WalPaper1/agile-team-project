@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>CampusConnect — S'inscrire à un événement (KAN-18)</title>
+</head>
+<body>
+  <h1>Conférence Intelligence Artificielle</h1>
+  <p>Places restantes : <span id="places">1</span></p>
+
+  <form id="formInscription">
+    <label for="email">Email étudiant :</label>
+    <input type="email" id="email" required placeholder="prenom.nom@efrei.net">
+    <button type="submit" id="btnInscrire">S'inscrire</button>
+  </form>
+
+  <h2>Mes inscriptions</h2>
+  <ul id="mesInscriptions"></ul>
+
+  <script>
+    let places = 1;
+    const btn = document.getElementById('btnInscrire');
+    document.getElementById('formInscription').addEventListener('submit', function(e) {
+      e.preventDefault();
+      if (places > 0) {
+        places--;
+        document.getElementById('places').textContent = places;
+        const li = document.createElement('li');
+        li.textContent = "Conférence Intelligence Artificielle — Statut : Inscrit";
+        document.getElementById('mesInscriptions').appendChild(li);
+        btn.textContent = places === 0 ? "Complet" : "Inscrit";
+        btn.disabled = true;
+      }
+    });
+  </script>
+</body>
+</html>
