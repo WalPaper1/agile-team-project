@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Rechercher un événement</title>
+</head>
+<body>
+<h1>Rechercher un événement</h1>
+
+<label for="search">Mot-clé :</label>
+<input type="text" id="search" placeholder="Tape un mot-clé..." required>
+
+<div id="events">
+    <article>
+        <h2>Concert de jazz</h2>
+        <p>Soirée musicale au foyer étudiant.</p>
+    </article>
+    <article>
+        <h2>Atelier de peinture</h2>
+        <p>Initiation à l'aquarelle pour débutants.</p>
+    </article>
+    <article>
+        <h2>Tournoi de football</h2>
+        <p>Matchs inter-promotions sur le terrain du campus.</p>
+    </article>
+</div>
+
+<p id="no-result" hidden>Aucun événement trouvé</p>
+
+<script>
+    const input = document.getElementById("search");
+    const events = document.querySelectorAll("#events article");
+    const noResult = document.getElementById("no-result");
+
+    input.addEventListener("input", () => {
+        const keyword = input.value.trim().toLowerCase();
+        let visibleCount = 0;
+
+        events.forEach((event) => {
+            const content = event.textContent.toLowerCase();
+            const isMatch = content.includes(keyword);
+            event.hidden = !isMatch;
+            if (isMatch) {
+                visibleCount++;
+            }
+        });
+
+        noResult.hidden = visibleCount > 0;
+    });
+</script>
+</body>
+</html>
